@@ -726,6 +726,9 @@ def build(D, out):
 if __name__ == '__main__':
     from html_backend import HtmlDoc, render_pdf
     composites()
+    if os.environ.get('SAD_NAME'):   # 含個資的繳交版：輸出到 docs/final/（不進 git）
+        os.makedirs(os.path.join(DOCS, 'final'), exist_ok=True)
+        OUT = os.path.join(DOCS, 'final', os.path.basename(OUT).replace('.docx', '_繳交版.docx'))
     build(Doc(), OUT)
     toc_pages = None
     for _ in range(2):   # 第二輪依實際頁碼填入目錄
