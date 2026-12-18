@@ -52,7 +52,7 @@
     let g = '<svg viewBox="0 0 ' + W + ' ' + H + '" style="width:100%;height:auto">';
     [0, .25, .5, .75, 1].forEach(r => { g += '<line x1="' + pad + '" x2="' + (W - pad) + '" y1="' + y(r) + '" y2="' + y(r) + '" stroke="#eceef4"/><text x="' + (pad - 6) + '" y="' + (y(r) + 4) + '" font-size="11" text-anchor="end" fill="#6b7491">' + r * 100 + '%</text>'; });
     for (let h = 0; h < 24; h += 3) g += '<text x="' + x(h) + '" y="' + (H - 14) + '" font-size="11" text-anchor="middle" fill="#6b7491">' + h + ':00</text>';
-    series.forEach(s => { g += '<polyline fill="none" stroke="' + s.c + '" stroke-width="2.5" points="' + s.pts.map((r, h) => x(h) + ',' + y(r)).join(' ') + '"/>'; g += '<text x="' + (W - pad + 4) + '" y="' + (y(s.pts[23]) + 4) + '" font-size="12" fill="' + s.c + '" font-weight="700">' + s.name + '</text>'; });
+    series.forEach(s => { g += '<polyline fill="none" stroke="' + s.c + '" stroke-width="2.5" points="' + s.pts.map((r, h) => x(h) + ',' + y(r)).join(' ') + '"/>'; g += '<text x="' + (pad + 8 + series.indexOf(s) * 60) + '" y="14" font-size="12" fill="' + s.c + '" font-weight="700">━ ' + s.name + '</text>'; });
     return g + '</svg>';
   }
   // 貪婪法：找出新增一台 24 小時 AED 時，覆蓋率提升最多的位置（以深夜 03:00 計）

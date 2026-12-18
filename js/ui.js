@@ -61,9 +61,9 @@
     out.push('<svg class="map" viewBox="' + vb.join(' ') + '" preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg">');
     out.push('<rect x="-40" y="-40" width="' + (MAP_W + 80) + '" height="' + (MAP_H + 80) + '" fill="#e9ece6"/>');
     // 街廓
-    out.push('<rect x="600" y="1100" width="400" height="400" rx="20" fill="#cfe6c4"/><text x="800" y="1320" text-anchor="middle" font-size="40" fill="#5c8a4d" font-weight="700">中央公園</text>');
-    out.push('<rect x="300" y="300" width="200" height="200" rx="10" fill="#f3e3c6"/><text x="400" y="410" text-anchor="middle" font-size="30" fill="#9b7a3e">文化國小</text>');
-    out.push('<rect x="1100" y="700" width="200" height="200" rx="10" fill="#e8d9ec"/><text x="1200" y="810" text-anchor="middle" font-size="30" fill="#7d5a86">光明百貨</text>');
+    out.push('<rect x="600" y="1100" width="400" height="400" rx="20" fill="#cfe6c4"/><text x="800" y="1470" text-anchor="middle" font-size="36" fill="#5c8a4d" font-weight="700">中央公園</text>');
+    out.push('<rect x="300" y="300" width="200" height="200" rx="10" fill="#f3e3c6"/><text x="400" y="340" text-anchor="middle" font-size="28" fill="#9b7a3e">文化國小</text>');
+    out.push('<rect x="1100" y="700" width="200" height="200" rx="10" fill="#e8d9ec"/><text x="1200" y="740" text-anchor="middle" font-size="28" fill="#7d5a86">光明百貨</text>');
     // 覆蓋分析
     if (o.coverage) {
       const cv = coverageAt(state, t, o.coverage);
