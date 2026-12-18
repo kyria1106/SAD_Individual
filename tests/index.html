@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>自動化測試｜接力心 RelayHeart</title>
+<link rel="stylesheet" href="../css/style.css">
+<style>
+  body { padding: 24px; } .wrap { max-width: 1000px; margin: 0 auto; }
+  td.pass { color: var(--green); font-weight: 700; } td.fail { color: var(--red); font-weight: 700; }
+  .detail { font-size: 12px; color: var(--muted); }
+</style>
+</head>
+<body class="nodemobar">
+<div class="wrap">
+  <h2>接力心 RelayHeart — 自動化測試（單元＋整合）</h2>
+  <p class="small muted">直接在瀏覽器執行 js/core.js 的業務規則與派遣引擎，不使用 localStorage 中的展示資料（每個案例都從乾淨的種子資料開始）。測試案例編號對應計畫書第 10 章。</p>
+  <div class="card" id="summary">執行中…</div>
+  <div class="card" style="margin-top:12px"><table class="t" id="results"><tr><th>編號</th><th>類型</th><th>對應規則</th><th>測試內容</th><th>檢查數</th><th>結果</th></tr></table></div>
+</div>
+<script src="../js/core.js"></script>
+<script src="../js/ui.js"></script>
+<script src="tests.js"></script>
+</body>
+</html>

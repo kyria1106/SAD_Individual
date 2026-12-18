@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>119 派遣台｜接力心 RelayHeart</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div class="topbar">
+  <a class="brand" href="index.html" id="brand"></a>
+  <span class="pill" style="background:#2a355a;color:#fff">119 派遣台（勤務指揮中心）</span>
+  <span class="who">派遣員 D-07 ・ 示範區</span>
+</div>
+<div class="dispatch">
+  <div class="panel" id="left"></div>
+  <div class="mapwrap">
+    <div id="map" style="flex:1;min-height:0"></div>
+    <div class="legend" style="padding:6px 6px 0">
+      <span><i style="background:#d7263d"></i>病患位置</span>
+      <span><i style="background:#2d6cdf"></i>可召喚志工</span>
+      <span><i style="background:#7b4fd6"></i>召喚中</span>
+      <span><i style="background:#14915a;border-radius:3px"></i>AED 可用</span>
+      <span><i style="background:#9aa1b5;border-radius:3px"></i>AED 非開放時間</span>
+      <span><i style="background:#d98a00;border-radius:3px"></i>AED 異常／過期</span>
+      <span>路徑：<b style="color:#d7263d">C</b> CPR・<b style="color:#14915a">A</b> 取 AED・<b style="color:#d98a00">G</b> 入口引導</span>
+      <span class="muted">虛線菱形＝召喚範圍（街道路徑距離）</span>
+    </div>
+  </div>
+  <div class="panel" id="right"></div>
+</div>
+<script src="js/core.js"></script>
+<script src="js/ui.js"></script>
+<script src="js/dispatch.js"></script>
+</body>
+</html>
