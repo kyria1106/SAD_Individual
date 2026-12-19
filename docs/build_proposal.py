@@ -321,11 +321,10 @@ def build(D, out):
     for _ in range(2):
         D.p('', indent=False)
     c = D.p('系統分析與設計　個人專案', indent=False, align=WD_ALIGN_PARAGRAPH.CENTER, size=17)
-    D.p('系統專案計畫提案書', indent=False, align=WD_ALIGN_PARAGRAPH.CENTER, size=32)
+    D.p('系統專案計畫提案書', indent=False, align=WD_ALIGN_PARAGRAPH.CENTER, size=28)
     D.p('', indent=False)
     D.title('接力心 RelayHeart', 38, RED)
-    D.title('到院前心跳停止（OHCA）志工協同派遣', 18, INK)
-    D.title('與 AED 即時可用性平台', 18, INK)
+    D.title('到院前心跳停止（OHCA）志工協同派遣與 AED 即時可用性平台', 15, INK)
     for _ in range(2):
         D.p('', indent=False)
     D.qr(4.6)
