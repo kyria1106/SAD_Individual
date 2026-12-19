@@ -318,22 +318,24 @@ class Doc:
 def build(D, out):
 
     # ------------------------------------------------------------ 封面
-    for _ in range(3):
+    for _ in range(2):
         D.p('', indent=False)
-    c = D.p('系統分析與設計　個人專案', indent=False, align=WD_ALIGN_PARAGRAPH.CENTER, size=14)
-    D.p('系統專案計畫提案書', indent=False, align=WD_ALIGN_PARAGRAPH.CENTER, size=26)
+    c = D.p('系統分析與設計　個人專案', indent=False, align=WD_ALIGN_PARAGRAPH.CENTER, size=17)
+    D.p('系統專案計畫提案書', indent=False, align=WD_ALIGN_PARAGRAPH.CENTER, size=32)
     D.p('', indent=False)
-    D.title('接力心 RelayHeart', 30, RED)
-    D.title('到院前心跳停止（OHCA）志工協同派遣與 AED 即時可用性平台', 15, INK)
-    for _ in range(3):
+    D.title('接力心 RelayHeart', 38, RED)
+    D.title('到院前心跳停止（OHCA）志工協同派遣', 18, INK)
+    D.title('與 AED 即時可用性平台', 18, INK)
+    for _ in range(2):
         D.p('', indent=False)
-    D.qr(3.6, URL)
+    D.qr(4.6)
+    D.p(URL, indent=False, align=WD_ALIGN_PARAGRAPH.CENTER, size=15)
     for _ in range(2):
         D.p('', indent=False)
     blank = '＿＿＿＿＿＿＿＿＿＿'
     for line in ('系級：' + (os.environ.get('SAD_DEPT') or blank), '姓名：' + (os.environ.get('SAD_NAME') or blank),
                  '學號：' + (os.environ.get('SAD_SID') or blank)):
-        D.p(line, indent=False, align=WD_ALIGN_PARAGRAPH.CENTER, size=14)
+        D.p(line, indent=False, align=WD_ALIGN_PARAGRAPH.CENTER, size=20)
 
     # ------------------------------------------------------------ 摘要＋目錄
     D.new_section()
