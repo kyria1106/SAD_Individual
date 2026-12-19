@@ -128,10 +128,12 @@ class HtmlDoc:
         def tr(r):
             return '<tr>' + ''.join('<td class="%s">%s</td>' % ('c' if i in center_cols else '', inline(str(v))) for i, v in enumerate(r)) + '</tr>'
         k = len(rows) if len(rows) <= 4 else 2
-        first = '<table style="font-size:12pt">%s%s%s<tbody>%s</tbody></table>' % (cap, cols, head, ''.join(tr(r) for r in rows[:k]))
+        # 兩段表格用相同總寬與固定欄寬，接續時欄線才會對齊
+        tst = 'font-size:12pt' + (';table-layout:fixed;width:%.2fcm' % sum(widths) if widths else '')
+        first = '<table style="%s">%s%s%s<tbody>%s</tbody></table>' % (tst, cap, cols, head, ''.join(tr(r) for r in rows[:k]))
         out = '<div class="keep">%s%s</div>' % (lead, first)
         if rows[k:]:
-            out += '<table class="cont" style="font-size:12pt">%s<tbody>%s</tbody></table>' % (cols, ''.join(tr(r) for r in rows[k:]))
+            out += '<table class="cont" style="%s">%s<tbody>%s</tbody></table>' % (tst, cols, ''.join(tr(r) for r in rows[k:]))
         self.out.append(out)
 
     def page_break(self):

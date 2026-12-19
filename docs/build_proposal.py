@@ -525,7 +525,7 @@ def build(D, out):
         ['role', 'ENUM', '角色：CPR／AED／GUIDE／RELEASED', '名額依 BR-05'],
         ['aed_id', 'CHAR(4)', '指派取用的 AED（FK）', '僅 role＝AED 時必填'],
         ['arrive_at', 'TIMESTAMP', '預估／實際抵達現場時間', '用於成效指標（BR-12）'],
-    ], widths=[2.8, 2.4, 6.4, 4.0], caption='資料字典節錄', size=10)
+    ], widths=[2.8, 3.1, 5.7, 4.0], caption='資料字典節錄', size=10)
     D.h('4.2　介面與表單設計', 2)
     D.p('三個介面依使用情境設計：派遣台是「高壓、多工」，志工 App 是「慌亂、單手」，管理後台是「分析、決策」。設計時對照課堂的表單與對話設計原則：')
     D.table(['課堂原則', '本系統的設計'], [
