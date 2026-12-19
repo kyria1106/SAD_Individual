@@ -59,7 +59,7 @@ table.cont tr:first-child td { border-top: 0; }
 .toc div { display: flex; align-items: baseline; }
 .toc div.l2 { padding-left: 2em; }
 .toc .dots { flex: 1; border-bottom: 1pt dotted #888; margin: 0 4pt; transform: translateY(-3pt); }
-.ref { font-size: 12pt; line-height: 1.5; padding-left: 2em; text-indent: -2em; margin: 0 0 3pt; }
+.ref { font-size: 12pt; line-height: 1.5; padding-left: 2em; text-indent: -2em; margin: 0; }
 .url { word-break: break-all; }
 .spacer { height: 1.5em; }
 """

@@ -540,20 +540,22 @@ def erd():
 # =====================================================================
 # 10～11. 甘特圖與 CPA 網路圖
 # =====================================================================
-TASKS = [  # 代號, 名稱, 前置, O, R, P（週）
-    ('A', '需求訪談與現況分析', '', 2, 3, 4),
-    ('B', '系統規格與派遣規則確認', 'A', 1, 2, 3),
-    ('C', '隱私衝擊評估與法規確認', 'B', 1, 2, 4),
-    ('D', '119 派遣系統介接規格', 'B', 2, 3, 6),
-    ('E', 'AED 資料串接與清理', 'B', 1, 2, 3),
-    ('F', '系統設計（資料庫、介面、架構）', 'B', 2, 3, 4),
-    ('G', '志工 App 開發', 'F', 4, 6, 9),
-    ('H', '派遣台與後台開發', 'D,F', 4, 5, 8),
-    ('I', '整合、資安與壓力測試', 'E,G,H', 2, 3, 5),
-    ('J', '志工招募、派遣員訓練', 'C', 3, 4, 6),
-    ('K', '試辦區上線（Alpha／Beta）', 'I,J', 6, 8, 12),
-    ('L', '成效評估與擴大建議', 'K', 1, 2, 3),
+TASKS = [  # 代號, 名稱, 前置, O, R, P（週）；本專案範圍到計畫書與可操作 Prototype，不含正式上線
+    ('A', '問題研究與標竿分析', '', 0.5, 1, 1.5),
+    ('B', '範疇界定與需求分析', 'A', 0.5, 1, 2),
+    ('C', '替代方案與可行性分析', 'B', 1, 1.5, 2),
+    ('D', '使用案例與 DFD 分析', 'B', 1, 1.5, 2.5),
+    ('E', '活動圖、ERD 與正規化', 'D', 1, 1.5, 2),
+    ('F', '介面與系統架構設計', 'D', 0.5, 1, 1.5),
+    ('G', '可操作 Prototype 開發與部署', 'E,F', 2, 3, 4),
+    ('H', '自動化測試與修正', 'G', 0.5, 1, 1.5),
+    ('I', '時程規劃與風險分析', 'C', 0.5, 0.5, 1),
+    ('J', '測試、導入與維護計畫', 'F', 0.5, 1, 1.5),
+    ('K', '系統專案計畫書撰寫與整合', 'H,I,J', 1, 1.5, 2),
 ]
+
+START = (2026, 10, 1)      # 開始日
+DEADLINE = (2026, 12, 18)  # 最晚完成日
 
 
 def cpa():
@@ -571,45 +573,61 @@ def cpa():
         succ = [s[0] for s in TASKS if k in pre[s[0]]]
         lf[k] = min([ls[s] for s in succ] or [total])
         ls[k] = lf[k] - et[k]
-    slack = {k: round(lf[k] - ef[k], 2) for k in et}
+    slack = {k: abs(round(lf[k] - ef[k], 2)) for k in et}
+    ls = {k: abs(round(v, 4)) for k, v in ls.items()}
     return et, es, ef, ls, lf, slack, total
 
 
 def gantt():
     d = D('10_甘特圖')
     et, es, ef, ls, lf, slack, total = cpa()
-    weeks = math.ceil(total)
-    x0, y0, cw, rh = 300, 60, 22, 34
-    d.node('工作項目', 20, y0 - 34, 280, 34, 'rounded=0;html=1;fillColor=#16213e;fontColor=#ffffff;fontStyle=1;strokeColor=#16213e;align=left;spacingLeft=10;fontSize=12;')
     import datetime
-    start = datetime.date(2027, 2, 1)
-    for w in range(weeks):
-        dt = start + datetime.timedelta(weeks=w)
-        lab = ('%d/%d' % (dt.month, dt.day)) if w % 2 == 0 else ''
-        d.node('W%d<br><span style="font-size:9px">%s</span>' % (w + 1, lab), x0 + w * cw, y0 - 34, cw, 34, 'rounded=0;html=1;fillColor=#16213e;fontColor=#ffffff;strokeColor=#2a355a;fontSize=9;')
+    start, dead = datetime.date(*START), datetime.date(*DEADLINE)
+    dead_w = (dead - start).days / 7 + 1 / 7          # 截止日當天結束
+    weeks = math.ceil(dead_w)
+    x0, y0, cw, rh = 270, 60, 62, 34
+    d.node('工作項目', 20, y0 - 40, 250, 40, 'rounded=0;html=1;fillColor=#16213e;fontColor=#ffffff;fontStyle=1;strokeColor=#16213e;align=left;spacingLeft=10;fontSize=12;')
+    segs, w = [], 0
+    while start + datetime.timedelta(weeks=w) <= dead:
+        a = start + datetime.timedelta(weeks=w)
+        segs.append([a, min(a + datetime.timedelta(days=6), dead)])
+        w += 1
+    if len(segs) > 1 and (segs[-1][1] - segs[-1][0]).days < 3:   # 最後不足 3 天併入前一週
+        last = segs.pop(); segs[-1][1] = last[1]
+    for w, (a, b) in enumerate(segs):
+        wd = cw * ((b - a).days + 1) / 7
+        d.node('W%d<br><span style="font-size:9px">%d/%d–%d/%d</span>' % (w + 1, a.month, a.day, b.month, b.day),
+               x0 + w * cw, y0 - 40, wd, 40, 'rounded=0;html=1;fillColor=#16213e;fontColor=#ffffff;strokeColor=#2a355a;fontSize=10;')
     for i, t in enumerate(TASKS):
         y = y0 + i * rh
         k = t[0]
         crit = slack[k] < 0.01
-        d.node('<b>%s</b>　%s' % (k, t[1]), 20, y, 280, rh, 'rounded=0;html=1;fillColor=%s;strokeColor=#e2e5ee;align=left;spacingLeft=10;fontSize=12;' % ('#ffffff' if i % 2 == 0 else '#fafbfd'))
-        d.node('', x0, y, weeks * cw, rh, 'rounded=0;html=1;fillColor=%s;strokeColor=#e2e5ee;' % ('#ffffff' if i % 2 == 0 else '#fafbfd'))
+        bg = '#ffffff' if i % 2 == 0 else '#fafbfd'
+        d.node('<b>%s</b>　%s' % (k, t[1]), 20, y, 250, rh, 'rounded=0;html=1;fillColor=%s;strokeColor=#e2e5ee;align=left;spacingLeft=10;fontSize=12;' % bg)
+        d.node('', x0, y, dead_w * cw, rh, 'rounded=0;html=1;fillColor=%s;strokeColor=#e2e5ee;' % bg)
         d.node('%.1f 週' % et[k], x0 + es[k] * cw, y + 7, et[k] * cw, rh - 14, 'rounded=1;arcSize=30;html=1;fillColor=%s;strokeColor=none;fontColor=#ffffff;fontSize=10;fontStyle=1;' % (RED if crit else BLUE))
         if not crit:
             d.node('', x0 + ef[k] * cw, y + 14, slack[k] * cw, rh - 28, 'rounded=0;html=1;fillColor=none;strokeColor=%s;dashed=1;' % BLUE)
-    yb = y0 + len(TASKS) * rh + 12
+    ybot = y0 + len(TASKS) * rh
+    xd = x0 + dead_w * cw
+    d.node('', xd, y0 - 40, 1, ybot - y0 + 52, 'rounded=0;html=1;fillColor=none;strokeColor=%s;dashed=1;strokeWidth=2;' % RED)
+    d.text('<b>12/18 繳交</b>', xd - 70, ybot + 2, 68, 18, 'fontSize=10;fontColor=%s;align=right;' % RED)
+    yb = ybot + 26
     d.node('', 20, yb, 18, 12, 'rounded=1;fillColor=%s;strokeColor=none;' % RED)
     d.text('關鍵路徑（Slack = 0）', 42, yb - 5, 160, 20, 'fontSize=11;')
     d.node('', 200, yb, 18, 12, 'rounded=1;fillColor=%s;strokeColor=none;' % BLUE)
     d.text('非關鍵工作（虛線框＝寬裕時間）', 222, yb - 5, 220, 20, 'fontSize=11;')
-    d.text('預計 2027/2/1 開工，總工期 %.1f 週（約 %d 個月）。每格＝1 週。' % (total, round(total / 4.33)), 460, yb - 5, 520, 20, 'fontSize=11;')
+    end = start + datetime.timedelta(days=round(total * 7) - 1)
+    d.text('2026/10/1 開始，總工期 %.1f 週，預計 %d/%d 完成，保留 %d 天緩衝至 12/18。每格＝1 週。'
+           % (total, end.month, end.day, (dead - end).days), 450, yb - 5, 520, 20, 'fontSize=11;')
     return d
 
 
 def cpa_network():
     d = D('11_CPA網路圖')
     et, es, ef, ls, lf, slack, total = cpa()
-    pos = {'A': (20, 160), 'B': (200, 160), 'C': (380, 20), 'D': (380, 160), 'E': (380, 300), 'F': (380, 440),
-           'G': (560, 440), 'H': (560, 160), 'I': (740, 300), 'J': (740, 20), 'K': (920, 160), 'L': (1100, 160)}
+    pos = {'A': (20, 200), 'B': (200, 200), 'C': (380, 20), 'D': (380, 200), 'I': (560, 20), 'E': (560, 200),
+           'F': (560, 380), 'J': (740, 380), 'G': (740, 200), 'H': (920, 200), 'K': (1100, 200)}
     ids = {}
     names = {t[0]: t[1] for t in TASKS}
     for k, (x, y) in pos.items():
@@ -621,7 +639,8 @@ def cpa_network():
     for t in TASKS:
         for p in [x for x in t[2].split(',') if x]:
             crit = slack[p] < 0.01 and slack[t[0]] < 0.01 and abs(ef[p] - es[t[0]]) < 0.01
-            d.edge(ids[p], ids[t[0]], '', 'endArrow=classic;strokeWidth=%s;strokeColor=%s;' % (2.4 if crit else 1.2, RED if crit else '#8a90a6'), ex=(1, 0.5), en=(0, 0.5))
+            en = {('I', 'K'): (0.5, 0), ('J', 'K'): (0.5, 1), ('F', 'G'): (0.5, 1)}.get((p, t[0]), (0, 0.5))
+            d.edge(ids[p], ids[t[0]], '', 'endArrow=classic;strokeWidth=%s;strokeColor=%s;' % (2.4 if crit else 1.2, RED if crit else '#8a90a6'), ex=(1, 0.5), en=en)
     path = [t[0] for t in TASKS if slack[t[0]] < 0.01]
     d.text('<b>關鍵路徑</b>：%s，總工期 %.2f 週。ET＝(O＋4R＋P)／6；Slack＝LF－EF。' % (' → '.join(path), total), 20, 575, 900, 24, 'fontSize=12;')
     return d
