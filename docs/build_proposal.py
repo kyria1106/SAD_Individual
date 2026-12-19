@@ -20,7 +20,7 @@ SHOT = os.path.join(ROOT, 'screenshots')
 OUT = os.path.join(DOCS, '系統專案計畫提案書_接力心RelayHeart.docx')
 
 URL = 'https://kyria1106.github.io/SAD_Individual/'
-REPO = 'https://github.com/kyria1106/SAD_Individual'
+QR = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'img', 'qr_prototype.png')
 BODY_FONT, HEAD_FONT, LATIN = '新細明體', '微軟正黑體', 'Times New Roman'
 RED = RGBColor(0xC8, 0x1E, 0x32)
 INK = RGBColor(0x16, 0x21, 0x3E)
@@ -29,6 +29,8 @@ INK = RGBColor(0x16, 0x21, 0x3E)
 # ---------------------------------------------------------------- 組合截圖
 def composites():
     os.makedirs(IMG, exist_ok=True)
+    import segno
+    segno.make(URL, error='m').save(QR, scale=12, border=2, dark='#16213e')
     phones = ['04_app_alert', '05_app_mission', '06_app_cpr', '07_app_report']
     H, gap = 1720, 70
     ims = []
@@ -258,6 +260,14 @@ class Doc:
     def page_break(self):
         self.d.add_paragraph().add_run().add_break(WD_BREAK.PAGE)
 
+    def qr(self, size_cm, label=None):
+        par = self.d.add_paragraph(); par.alignment = WD_ALIGN_PARAGRAPH.CENTER
+        par.paragraph_format.line_spacing_rule = WD_LINE_SPACING.SINGLE
+        par.add_run().add_picture(QR, width=Cm(size_cm))
+        if label:
+            c = self.d.add_paragraph(style='Caption'); c.alignment = WD_ALIGN_PARAGRAPH.CENTER
+            add_inline(c, label)
+
     def title(self, text, size, color):
         t = self.d.add_paragraph(); t.alignment = WD_ALIGN_PARAGRAPH.CENTER
         set_run_font(t.add_run(text), size, True, color, HEAD_FONT)
@@ -317,10 +327,9 @@ def build(D, out):
     D.title('到院前心跳停止（OHCA）志工協同派遣與 AED 即時可用性平台', 15, INK)
     for _ in range(3):
         D.p('', indent=False)
-    for line in ('系統 Prototype（GitHub Pages）：' + URL,
-                 '原始碼（GitHub）：' + REPO):
-        D.p(line, indent=False, align=WD_ALIGN_PARAGRAPH.CENTER, size=12)
-    for _ in range(5):
+    D.p('系統 Prototype：' + URL, indent=False, align=WD_ALIGN_PARAGRAPH.CENTER, size=12)
+    D.qr(3.6, '掃描 QR code 開啟系統 Prototype')
+    for _ in range(2):
         D.p('', indent=False)
     blank = '＿＿＿＿＿＿＿＿＿＿'
     for line in ('系級：' + (os.environ.get('SAD_DEPT') or blank), '姓名：' + (os.environ.get('SAD_NAME') or blank),
@@ -531,7 +540,8 @@ def build(D, out):
     # ============================================================ 五、Prototype
     D.h('五、系統原型實作')
     D.h('5.1　Prototype 網址與技術', 2)
-    D.p('**線上展示：' + URL + '**（原始碼：' + REPO + '）', indent=False)
+    D.p('**線上展示：' + URL + '**（可掃描下方 QR code 以手機開啟）', indent=False)
+    D.qr(3.0, '系統 Prototype QR code')
     D.p('Prototype 以 HTML、CSS、JavaScript 撰寫，部署於 GitHub Pages，免安裝即可操作。三個介面以瀏覽器 localStorage 共用資料，'
         '在兩個分頁分別開啟派遣台與志工 App 即可看到即時連動。核心規則與派遣模擬引擎集中在 core.js，不依賴畫面，方便測試。')
     D.table(['介面', '主要功能'], [

@@ -110,6 +110,11 @@ class HtmlDoc:
     def page_break(self):
         self.out.append('<div class="pb"></div>')
 
+    def qr(self, size_cm, label=None):
+        from build_proposal import QR
+        cap = '<div class="cap">%s</div>' % inline(label) if label else ''
+        self.out.append('<figure><img src="%s" style="width:%scm">%s</figure>' % (furl(QR), size_cm, cap))
+
     def title(self, text, size, color):
         self.out.append('<div class="title" style="font-size:%spt;color:#%s">%s</div>' % (size, str(color), inline(text)))
 

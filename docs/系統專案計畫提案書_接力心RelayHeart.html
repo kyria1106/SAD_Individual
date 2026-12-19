@@ -47,11 +47,8 @@ tr { break-inside: avoid; page-break-inside: avoid; }
 <div class="spacer"></div>
 <div class="spacer"></div>
 <div class="spacer"></div>
-<p class="center" style="font-size:12pt">系統 Prototype（GitHub Pages）：<span class="url">https://kyria1106.github.io/SAD_Individual/</span></p>
-<p class="center" style="font-size:12pt">原始碼（GitHub）：<span class="url">https://github.com/kyria1106/SAD_Individual</span></p>
-<div class="spacer"></div>
-<div class="spacer"></div>
-<div class="spacer"></div>
+<p class="center" style="font-size:12pt">系統 Prototype：<span class="url">https://kyria1106.github.io/SAD_Individual/</span></p>
+<figure><img src="file:///Users/kyria/SAD_Individual/docs/img/qr_prototype.png" style="width:3.6cm"><div class="cap">掃描 QR code 開啟系統 Prototype</div></figure>
 <div class="spacer"></div>
 <div class="spacer"></div>
 <p class="center" style="font-size:14pt">系級：＿＿＿＿＿＿＿＿＿＿</p>
@@ -125,7 +122,8 @@ tr { break-inside: avoid; page-break-inside: avoid; }
 <table style="font-size:10pt"><caption>表 12　角色權限（CRUD）矩陣</caption><colgroup><col style="width:4.4cm"><col style="width:2.8cm"><col style="width:3.0cm"><col style="width:2.6cm"><col style="width:2.8cm"></colgroup><thead><tr><th class="">資料</th><th class="c">派遣員</th><th class="c">志工</th><th class="c">管理員</th><th class="c">系統</th></tr></thead><tbody><tr><td class="">INCIDENT 案件</td><td class="c">C R U（取消）</td><td class="c">R（接受後）</td><td class="c">R</td><td class="c">U（結案）</td></tr><tr><td class="">INVITATION 召喚</td><td class="c">R</td><td class="c">R U（本人回應）</td><td class="c">R</td><td class="c">C U</td></tr><tr><td class="">VOLUNTEER／CERTIFICATE</td><td class="c">R（姓名、角色）</td><td class="c">C R U（本人）</td><td class="c">R U（審核）</td><td class="c">R</td></tr><tr><td class="">LOCATION_PING 位置</td><td class="c">—</td><td class="c">C（上線時）</td><td class="c">—</td><td class="c">R D（24h）</td></tr><tr><td class="">AED／AED_ISSUE</td><td class="c">R</td><td class="c">R、C（異常回報）</td><td class="c">C R U D</td><td class="c">R U</td></tr><tr><td class="">MISSION_REPORT／CARE_TASK</td><td class="c">—</td><td class="c">C R（本人）</td><td class="c">R U</td><td class="c">C</td></tr><tr><td class="">AUDIT_LOG 稽核</td><td class="c">—</td><td class="c">—</td><td class="c">R</td><td class="c">C（不可修改刪除）</td></tr></tbody></table>
 <h1>五、系統原型實作</h1>
 <h2>5.1　Prototype 網址與技術</h2>
-<p class="" style=""><b>線上展示：<span class="url">https://kyria1106.github.io/SAD_Individual/</b>（原始碼：https://github.com/kyria1106/SAD_Individual</span>）</p>
+<p class="" style=""><b>線上展示：<span class="url">https://kyria1106.github.io/SAD_Individual/</b>（可掃描下方</span> QR code 以手機開啟）</p>
+<figure><img src="file:///Users/kyria/SAD_Individual/docs/img/qr_prototype.png" style="width:3.0cm"><div class="cap">系統 Prototype QR code</div></figure>
 <p class="ind" style="">Prototype 以 HTML、CSS、JavaScript 撰寫，部署於 GitHub Pages，免安裝即可操作。三個介面以瀏覽器 localStorage 共用資料，在兩個分頁分別開啟派遣台與志工 App 即可看到即時連動。核心規則與派遣模擬引擎集中在 core.js，不依賴畫面，方便測試。</p>
 <table style="font-size:10.5pt"><caption>表 13　Prototype 功能</caption><colgroup><col style="width:4.6cm"><col style="width:11.0cm"></colgroup><thead><tr><th class="">介面</th><th class="">主要功能</th></tr></thead><tbody><tr><td class="">119 派遣台（dispatch.html）</td><td class="">新案件表單（BR-01 檢核）、地圖即時顯示志工路徑與救護車、志工角色與預估抵達、事件時間軸、取消案件</td></tr><tr><td class="">志工 App（app.html）</td><td class="">召喚卡片、接受／婉拒、角色任務導引地圖、回報 AED 無法取用、CPR 節拍器、任務回報與關懷、通知、紀錄、證照</td></tr><tr><td class="">計畫管理後台（admin.html）</td><td class="">成效儀表板、案件紀錄、志工審核、AED 管理、覆蓋缺口分析、關懷、派遣參數、稽核紀錄</td></tr><tr><td class="">自動化測試（tests/）</td><td class="">25 個單元與整合測試，對應商業規則</td></tr></tbody></table>
 <figure><img src="file:///Users/kyria/SAD_Individual/docs/img/dispatch.png" style="width:15.5cm"><div class="cap">圖 10　119 派遣台：志工以紅（CPR）、綠（AED）、藍（引導）路徑前往，右側為角色與預估抵達</div></figure>
