@@ -14,6 +14,7 @@ def furl(path):
 def inline(text):
     t = html.escape(text)
     t = re.sub(r'\*\*(.+?)\*\*', r'<b>\1</b>', t)
+    t = t.replace('\n', '<br>')
     t = re.sub(r'(https?://[^\s）)，、]+)', r'<span class="url">\1</span>', t)
     return t
 
