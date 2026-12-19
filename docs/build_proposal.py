@@ -161,8 +161,8 @@ class Doc:
             h.paragraph_format.line_spacing_rule = WD_LINE_SPACING.ONE_POINT_FIVE
             h.paragraph_format.keep_with_next = True
         cap = st['Caption']
-        style_fonts(cap, 10.5, BODY_FONT, False, RGBColor(0x44, 0x4B, 0x63))
-        cap.paragraph_format.line_spacing_rule = WD_LINE_SPACING.SINGLE
+        style_fonts(cap, 12, BODY_FONT, False, RGBColor(0x44, 0x4B, 0x63))
+        cap.paragraph_format.line_spacing_rule = WD_LINE_SPACING.ONE_POINT_FIVE
         cap.paragraph_format.space_after = Pt(6)
         cap.paragraph_format.space_before = Pt(2)
 
@@ -190,9 +190,9 @@ class Doc:
 
     def note(self, text):
         par = self.d.add_paragraph()
-        par.paragraph_format.line_spacing_rule = WD_LINE_SPACING.SINGLE
+        par.paragraph_format.line_spacing_rule = WD_LINE_SPACING.ONE_POINT_FIVE
         par.paragraph_format.space_after = Pt(4)
-        add_inline(par, text, size=10.5, color=RGBColor(0x5A, 0x62, 0x7A))
+        add_inline(par, text, size=12, color=RGBColor(0x5A, 0x62, 0x7A))
 
     # ---- 圖表
     def figure(self, path, caption, width_cm=16.0, height_cm=None):
@@ -212,7 +212,8 @@ class Doc:
         add_inline(c, '圖 %d　%s' % (self.fig, caption))
         return self.fig
 
-    def table(self, header, rows, widths=None, caption=None, size=10.5, center_cols=()):
+    def table(self, header, rows, widths=None, caption=None, size=12, center_cols=()):
+        size = 12   # 格式規定：全文 12 pt、1.5 倍行高
         if caption:
             self.tab += 1
             c = self.d.add_paragraph(style='Caption')
@@ -242,7 +243,7 @@ class Doc:
             for cell in row.cells:
                 cell.vertical_alignment = WD_CELL_VERTICAL_ALIGNMENT.CENTER
                 for par in cell.paragraphs:
-                    par.paragraph_format.line_spacing_rule = WD_LINE_SPACING.SINGLE
+                    par.paragraph_format.line_spacing_rule = WD_LINE_SPACING.ONE_POINT_FIVE
                     par.paragraph_format.first_line_indent = Pt(0)
                     par.paragraph_format.space_before = Pt(1)
                     par.paragraph_format.space_after = Pt(1)
@@ -282,9 +283,9 @@ class Doc:
         par = self.d.add_paragraph()
         par.paragraph_format.left_indent = Pt(24)
         par.paragraph_format.first_line_indent = Pt(-24)
-        par.paragraph_format.line_spacing_rule = WD_LINE_SPACING.SINGLE
+        par.paragraph_format.line_spacing_rule = WD_LINE_SPACING.ONE_POINT_FIVE
         par.paragraph_format.space_after = Pt(3)
-        add_inline(par, text, size=10.5)
+        add_inline(par, text, size=12)
 
     def save(self, path):
         self.d.save(path)

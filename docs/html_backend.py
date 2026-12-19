@@ -37,23 +37,23 @@ h2 { font-size: 13.5pt; color: #16213e; margin: 8pt 0 3pt; }
 .title { font-family: 'Times New Roman', 'JhengHeiX', sans-serif; font-weight: 700; text-align: center; line-height: 1.4; }
 ul.b { margin: 0; padding-left: 2em; }
 ul.b li { margin: 0; text-align: justify; }
-.note { font-size: 10.5pt; line-height: 1.3; color: #5a627a; margin: 2pt 0 4pt; }
+.note { font-size: 12pt; line-height: 1.5; color: #5a627a; margin: 2pt 0 4pt; }
 figure { margin: 4pt 0 6pt; text-align: center; break-inside: avoid; page-break-inside: avoid; }
 figure img { display: block; margin: 0 auto; }
-.cap { font-size: 10.5pt; line-height: 1.3; color: #444b63; text-align: center; margin: 3pt 0 0; }
-table { border-collapse: collapse; margin: 2pt auto 6pt; line-height: 1.25; }
-table caption { caption-side: top; font-size: 10.5pt; color: #444b63; padding-bottom: 3pt; }
+.cap { font-size: 12pt; line-height: 1.5; color: #444b63; text-align: center; margin: 3pt 0 0; }
+table { border-collapse: collapse; margin: 2pt auto 6pt; line-height: 1.5; }
+table caption { caption-side: top; font-size: 12pt; color: #444b63; padding-bottom: 3pt; }
 th, td { border: 0.75pt solid #9aa1b5; padding: 1.5pt 4pt; vertical-align: middle; text-align: left; }
 th { background: #16213e; color: #fff; font-weight: 700; }
 tr:nth-child(even) td { background: #f4f5f9; }
 td.c, th.c { text-align: center; }
 tr { break-inside: avoid; page-break-inside: avoid; }
 .pb { break-after: page; page-break-after: always; }
-.toc { margin: 4pt 0; line-height: 1.32; }
+.toc { margin: 4pt 0; line-height: 1.5; }
 .toc div { display: flex; align-items: baseline; }
 .toc div.l2 { padding-left: 2em; }
 .toc .dots { flex: 1; border-bottom: 1pt dotted #888; margin: 0 4pt; transform: translateY(-3pt); }
-.ref { font-size: 10.5pt; line-height: 1.3; padding-left: 2em; text-indent: -2em; margin: 0 0 3pt; }
+.ref { font-size: 12pt; line-height: 1.5; padding-left: 2em; text-indent: -2em; margin: 0 0 3pt; }
 .url { word-break: break-all; }
 .spacer { height: 1.5em; }
 """
@@ -95,7 +95,7 @@ class HtmlDoc:
         return self.fig
 
     def table(self, header, rows, widths=None, caption=None, size=10.5, center_cols=()):
-        o = ['<table style="font-size:%spt">' % size]
+        o = ['<table style="font-size:12pt">']
         if caption:
             self.tab += 1
             o.append('<caption>表 %d　%s</caption>' % (self.tab, inline(caption)))
