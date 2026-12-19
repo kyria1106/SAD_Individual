@@ -49,6 +49,11 @@ tr:nth-child(even) td { background: #f4f5f9; }
 td.c, th.c { text-align: center; }
 tr { break-inside: avoid; page-break-inside: avoid; }
 .pb { break-after: page; page-break-after: always; }
+.keep { break-inside: avoid; page-break-inside: avoid; }
+.keep:has(+ table.cont) table { margin-bottom: 0; }
+table.cont { margin-top: 0; }
+table.cont tr:first-child td { border-top: 0; }
+.kn { break-after: avoid; page-break-after: avoid; break-inside: avoid; page-break-inside: avoid; }
 .toc { margin: 4pt 0; line-height: 1.5; }
 .toc div { display: flex; align-items: baseline; }
 .toc div.l2 { padding-left: 2em; }
@@ -87,30 +92,53 @@ class HtmlDoc:
     def note(self, text):
         self.out.append('<p class="note">%s</p>' % inline(text))
 
+    def _keep_lead(self, n=3):
+        # 讓緊接在圖／表前的標題與說明段落不與它分頁
+        for i in range(len(self.out) - 1, max(-1, len(self.out) - 1 - n), -1):
+            s = self.out[i]
+            if s.startswith('<p class="'):
+                self.out[i] = s.replace('<p class="', '<p class="kn ', 1)
+            elif not s.startswith('<h'):
+                break
+
+    def _pop_lead(self, n=4):
+        lead = []
+        while self.out and len(lead) < n and (self.out[-1].startswith('<h') or self.out[-1].startswith('<p class="')):
+            lead.insert(0, self.out.pop())
+        return ''.join(lead)
+
     def figure(self, path, caption, width_cm=16.0, height_cm=None):
+        lead = self._pop_lead()
         self.fig += 1
         size = 'height:%scm' % height_cm if height_cm else 'width:%scm' % width_cm
-        self.out.append('<figure><img src="%s" style="%s"><div class="cap">圖 %d　%s</div></figure>'
-                        % (furl(path), size, self.fig, inline(caption)))
+        fig = ('<figure><img src="%s" style="%s"><div class="cap">圖 %d　%s</div></figure>'
+               % (furl(path), size, self.fig, inline(caption)))
+        self.out.append('<div class="keep">%s%s</div>' % (lead, fig) if lead else fig)
         return self.fig
 
     def table(self, header, rows, widths=None, caption=None, size=10.5, center_cols=()):
-        o = ['<table style="font-size:12pt">']
+        # 標題、說明與表格前幾列放在同一個不拆頁區塊，其餘列照常接續
+        lead = self._pop_lead()
+        cap = ''
         if caption:
             self.tab += 1
-            o.append('<caption>表 %d　%s</caption>' % (self.tab, inline(caption)))
-        if widths:
-            o.append('<colgroup>' + ''.join('<col style="width:%scm">' % w for w in widths) + '</colgroup>')
-        o.append('<thead><tr>' + ''.join('<th class="%s">%s</th>' % ('c' if i in center_cols else '', inline(h)) for i, h in enumerate(header)) + '</tr></thead><tbody>')
-        for r in rows:
-            o.append('<tr>' + ''.join('<td class="%s">%s</td>' % ('c' if i in center_cols else '', inline(str(v))) for i, v in enumerate(r)) + '</tr>')
-        o.append('</tbody></table>')
-        self.out.append(''.join(o))
+            cap = '<caption>表 %d　%s</caption>' % (self.tab, inline(caption))
+        cols = ('<colgroup>' + ''.join('<col style="width:%scm">' % w for w in widths) + '</colgroup>') if widths else ''
+        head = '<thead><tr>' + ''.join('<th class="%s">%s</th>' % ('c' if i in center_cols else '', inline(h)) for i, h in enumerate(header)) + '</tr></thead>'
+        def tr(r):
+            return '<tr>' + ''.join('<td class="%s">%s</td>' % ('c' if i in center_cols else '', inline(str(v))) for i, v in enumerate(r)) + '</tr>'
+        k = len(rows) if len(rows) <= 4 else 2
+        first = '<table style="font-size:12pt">%s%s%s<tbody>%s</tbody></table>' % (cap, cols, head, ''.join(tr(r) for r in rows[:k]))
+        out = '<div class="keep">%s%s</div>' % (lead, first)
+        if rows[k:]:
+            out += '<table class="cont" style="font-size:12pt">%s<tbody>%s</tbody></table>' % (cols, ''.join(tr(r) for r in rows[k:]))
+        self.out.append(out)
 
     def page_break(self):
         self.out.append('<div class="pb"></div>')
 
     def qr(self, size_cm, label=None):
+        self._keep_lead()
         from build_proposal import QR
         cap = '<div class="cap">%s</div>' % inline(label) if label else ''
         self.out.append('<figure><img src="%s" style="width:%scm">%s</figure>' % (furl(QR), size_cm, cap))

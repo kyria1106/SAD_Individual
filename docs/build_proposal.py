@@ -195,7 +195,22 @@ class Doc:
         add_inline(par, text, size=12, color=RGBColor(0x5A, 0x62, 0x7A))
 
     # ---- 圖表
+    def _keep_lead(self, n=4):
+        # 讓緊接在圖／表前的標題與說明段落與它同頁
+        body = self.d.element.body
+        el = body[-1] if len(body) else None
+        for _ in range(n):
+            if el is None or el.tag != qn('w:p'):
+                break
+            pPr = el.get_or_add_pPr()
+            if pPr.find(qn('w:keepNext')) is None:
+                pPr.append(OxmlElement('w:keepNext'))
+            el = el.getprevious()
+            if el is not None and el.tag == qn('w:sectPr'):
+                break
+
     def figure(self, path, caption, width_cm=16.0, height_cm=None):
+        self._keep_lead()
         par = self.d.add_paragraph()
         par.alignment = WD_ALIGN_PARAGRAPH.CENTER
         par.paragraph_format.line_spacing_rule = WD_LINE_SPACING.SINGLE
@@ -213,6 +228,7 @@ class Doc:
         return self.fig
 
     def table(self, header, rows, widths=None, caption=None, size=12, center_cols=()):
+        self._keep_lead()
         size = 12   # 格式規定：全文 12 pt、1.5 倍行高
         if caption:
             self.tab += 1
