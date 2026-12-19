@@ -632,8 +632,8 @@ def cpa_network():
     names = {t[0]: t[1] for t in TASKS}
     for k, (x, y) in pos.items():
         crit = slack[k] < 0.01
-        lab = ('<b>%s</b> %s<hr style="margin:2px 0">ET %.2f<br>ES %.2f｜EF %.2f<br>LS %.2f｜LF %.2f<br><b>Slack %.2f</b>'
-               % (k, names[k], et[k], es[k], ef[k], ls[k], lf[k], slack[k]))
+        lab = ('<b>%s</b> %s<hr style="margin:2px 0">ET %.2f<br>TE %.2f｜TL %.2f<br><b>Slack %.2f</b>'
+               % (k, names[k], et[k], ef[k], lf[k], slack[k]))
         ids[k] = d.node(lab, x, y, 150, 112, 'rounded=1;arcSize=8;whiteSpace=wrap;html=1;fontSize=10;strokeWidth=%s;fillColor=%s;strokeColor=%s;'
                         % (2.4 if crit else 1.2, RED_L if crit else '#ffffff', RED if crit else BLUE))
     for t in TASKS:
@@ -642,7 +642,7 @@ def cpa_network():
             en = {('I', 'K'): (0.5, 0), ('J', 'K'): (0.5, 1), ('F', 'G'): (0.5, 1)}.get((p, t[0]), (0, 0.5))
             d.edge(ids[p], ids[t[0]], '', 'endArrow=classic;strokeWidth=%s;strokeColor=%s;' % (2.4 if crit else 1.2, RED if crit else '#8a90a6'), ex=(1, 0.5), en=en)
     path = [t[0] for t in TASKS if slack[t[0]] < 0.01]
-    d.text('<b>關鍵路徑</b>：%s，總工期 %.2f 週。ET＝(O＋4R＋P)／6；Slack＝LF－EF。' % (' → '.join(path), total), 20, 575, 900, 24, 'fontSize=12;')
+    d.text('<b>關鍵路徑</b>：%s，總工期 %.2f 週。ET＝預期工期＝(O＋4R＋P)／6；TE＝最早完成；TL＝最晚完成；Slack＝TL－TE。' % (' → '.join(path), total), 20, 575, 900, 24, 'fontSize=12;')
     return d
 
 
