@@ -327,13 +327,12 @@ def build(D, out):
     D.title('到院前心跳停止（OHCA）志工協同派遣與 AED 即時可用性平台', 15, INK)
     for _ in range(3):
         D.p('', indent=False)
-    D.p('系統 Prototype：' + URL, indent=False, align=WD_ALIGN_PARAGRAPH.CENTER, size=12)
-    D.qr(3.6, '掃描 QR code 開啟系統 Prototype')
+    D.qr(3.6, URL)
     for _ in range(2):
         D.p('', indent=False)
     blank = '＿＿＿＿＿＿＿＿＿＿'
     for line in ('系級：' + (os.environ.get('SAD_DEPT') or blank), '姓名：' + (os.environ.get('SAD_NAME') or blank),
-                 '學號：' + (os.environ.get('SAD_SID') or blank), '繳交日期：2026 年 12 月'):
+                 '學號：' + (os.environ.get('SAD_SID') or blank)):
         D.p(line, indent=False, align=WD_ALIGN_PARAGRAPH.CENTER, size=14)
 
     # ------------------------------------------------------------ 摘要＋目錄

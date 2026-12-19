@@ -149,7 +149,8 @@
   /* ---------------- 展示控制列（模擬時鐘） ---------------- */
   function demoBar(getState, onChange, extraHtml) {
     const el = document.createElement('div'); el.className = 'demobar';
-    if (localStorage.getItem('rh.demobar.min') === '1') el.classList.add('min');
+    const pref = localStorage.getItem('rh.demobar.min');
+    if (pref === '1' || (pref === null && window.innerWidth < 700)) el.classList.add('min');
     document.body.appendChild(el);
     function render() {
       const S = getState(), now = RH.simNow(S), r = S.clock.rate;

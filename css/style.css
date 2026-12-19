@@ -108,8 +108,18 @@ table.t tr:hover td { background: #fafbfd; }
 .hero { background: linear-gradient(135deg, #16213e, #2b1a3d 60%, #6b1426); color: #fff; padding: 56px 20px 70px; }
 .hero h1 { font-size: 34px; } .hero p { opacity: .85; max-width: 720px; }
 .wrap { max-width: 1080px; margin: 0 auto; padding: 0 20px; }
-.entry { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; margin-top: -40px; }
-.entry .card h3 { display: flex; align-items: center; gap: 8px; }
+.hero { padding-bottom: 110px; }
+.entry-hd { margin-top: -82px; margin-bottom: 14px; color: #fff; font-weight: 700; font-size: 15px; letter-spacing: .06em; opacity: .9; }
+.entry { display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); gap: 20px; }
+.ecard { position: relative; display: flex; flex-direction: column; background: #fff; border-radius: 20px; padding: 26px 24px 24px;
+  box-shadow: 0 14px 40px rgba(22, 33, 62, .18); color: var(--ink); border-top: 5px solid var(--red); transition: transform .18s, box-shadow .18s; }
+.ecard:hover { transform: translateY(-4px); box-shadow: 0 20px 50px rgba(22, 33, 62, .26); }
+.ecard .eicon { width: 56px; height: 56px; border-radius: 16px; background: var(--red-l); color: var(--red); display: flex; align-items: center; justify-content: center; }
+.ecard .eicon svg { width: 30px; height: 30px; }
+.ecard .enum { position: absolute; top: 20px; right: 22px; font-size: 34px; font-weight: 800; color: #eef0f5; line-height: 1; }
+.ecard h3 { font-size: 22px; margin: 16px 0 6px; }
+.ecard .etag { align-self: flex-start; font-size: 12px; font-weight: 600; color: var(--muted); background: var(--gray-l); border-radius: 99px; padding: 2px 10px; }
+.ecard p { color: var(--muted); font-size: 14.5px; line-height: 1.65; margin: 12px 0 20px; flex: 1; }
 .steps { counter-reset: s; list-style: none; padding: 0; }
 .steps li { counter-increment: s; padding-left: 34px; position: relative; margin-bottom: 10px; }
 .steps li::before { content: counter(s); position: absolute; left: 0; top: 0; width: 24px; height: 24px; border-radius: 50%; background: var(--red); color: #fff; font-size: 13px; display: flex; align-items: center; justify-content: center; font-weight: 700; }
@@ -154,6 +164,22 @@ table.t tr:hover td { background: #fafbfd; }
 @media (max-width: 1100px) {
   .dispatch { grid-template-columns: 1fr; height: auto; } .mapwrap { height: 520px; }
   .layout { grid-template-columns: 1fr; } .side { display: flex; overflow: auto; } .grid2 { grid-template-columns: 1fr; }
+}
+@media (max-width: 700px) {
+  .topbar { flex-wrap: wrap; row-gap: 6px; padding: 10px 14px; gap: 10px; }
+  .brand { white-space: nowrap; font-size: 16px; } .brand small { display: none; }
+  .topbar .pill { font-size: 11px; }
+  .topbar .who { flex-basis: 100%; margin-left: 0; font-size: 12px; opacity: .7; }
+  .demobar { width: auto; left: 12px; right: 12px; bottom: 10px; padding: 8px 12px; }
+  .demobar .clock { font-size: 17px; }
+  .hero { padding: 40px 4px 100px; } .hero h1 { font-size: 26px; }
+  .layout { grid-template-rows: auto 1fr; } .side > div { display: none; }
+  .side { align-items: center; padding: 8px; gap: 4px; border-right: 0; border-bottom: 1px solid var(--line); }
+  .side a { white-space: nowrap; flex: none; padding: 8px 12px; margin: 0; }
+  .main { padding: 16px 14px 90px; }
+  .main > .row:first-child { flex-wrap: wrap; row-gap: 4px; } .main > .row:first-child .right { margin-left: 0; flex-basis: 100%; }
+  .kpis { grid-template-columns: 1fr 1fr; gap: 10px; }
+  .card table.t { display: block; overflow-x: auto; }
 }
 @media print { .demobar { display: none; } }
 .nodemobar .demobar { display: none; }
